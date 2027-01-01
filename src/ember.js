@@ -945,8 +945,10 @@
     const user = signedIn(), tv = isTv();
     const bar = document.querySelector(tv ? '.skinHeader .headerTop' : '.MuiAppBar-root .MuiToolbar-root');
     const phone = root.classList.contains('layout-mobile');
-    if (phone && user && bar && !bar.querySelector('.hm-brand') && !NO_NAV.test(location.hash)) {   // phones have the tab bar; up here they only need the logo
-      bar.firstElementChild.after(homeLink());
+    if (phone && user && bar && !NO_NAV.test(location.hash)) {   // phones have the tab bar; up here they only need the logo
+      const logo = bar.querySelector('.hm-brand') || homeLink(), rest = [...bar.children].filter((x) => x !== logo);
+      const more = rest.findIndex((x) => !x.matches('button')), before = rest[Math.max(0, more < 0 ? rest.length - 1 : more - 1)];   // the menu button, or the back button and the menu button
+      if (before && before.nextElementSibling !== logo) before.after(logo);   // Jellyfin can draw its buttons again later, and would leave them after the logo
     }
     const wanted = user && bar && !phone && !NO_NAV.test(location.hash);
     root.classList.toggle('hm-nav-on', !!(wanted && bar.querySelector('.hm-nav')));

@@ -41,7 +41,7 @@ You need to be an administrator of your Jellyfin server.
 Go to **Dashboard → Branding**, paste this line at the very top of **Custom CSS**, and save:
 
 ```css
-@import url("https://cdn.jsdelivr.net/gh/Osysyy/jellyfin-ember@1.0.0/dist/ember.css");
+@import url("https://cdn.jsdelivr.net/gh/Osysyy/jellyfin-ember@1.0.1/dist/ember.css");
 ```
 
 Refresh the page. For the styling-only version, you're done.
@@ -57,7 +57,7 @@ Custom CSS can only change how Jellyfin looks. The banner, filters and the rest 
 
    ```js
    const ember = document.createElement('script');
-   ember.src = 'https://cdn.jsdelivr.net/gh/Osysyy/jellyfin-ember@1.0.0/dist/ember.js';
+   ember.src = 'https://cdn.jsdelivr.net/gh/Osysyy/jellyfin-ember@1.0.1/dist/ember.js';
    document.head.append(ember);
    ```
 
@@ -65,7 +65,7 @@ Custom CSS can only change how Jellyfin looks. The banner, filters and the rest 
 
 ### Update
 
-Change `1.0.0` to the newest version in both places. New versions are listed under
+Change `1.0.1` to the newest version in both places. New versions are listed under
 [Releases](https://github.com/Osysyy/jellyfin-ember/releases). Nothing changes on your server until you do this.
 
 ### Remove

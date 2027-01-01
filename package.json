@@ -1,6 +1,6 @@
 {
   "name": "jellyfin-ember",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "A dark, picture-first theme for Jellyfin 12 on computers, phones and TVs",
   "private": true,
   "type": "module",
