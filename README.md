@@ -2,6 +2,10 @@
 
 A dark, picture-first theme for Jellyfin 12, with one soft orange accent. It works on computers, phones and TVs.
 
+[![Surprise me: a wheel of posters spins and lands on a film](docs/surprise-me.webp)](https://cdn.jsdelivr.net/gh/Osysyy/jellyfin-ember@main/docs/ember.mp4)
+
+**[▶ Watch the film](https://cdn.jsdelivr.net/gh/Osysyy/jellyfin-ember@main/docs/ember.mp4)** (1 minute, with sound)
+
 ![The home page: a large picture banner with the newest titles, and tiles under it](docs/home.jpg)
 
 ## What you get
