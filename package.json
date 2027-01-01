@@ -1,0 +1,12 @@
+{
+  "name": "jellyfin-ember",
+  "version": "1.0.0",
+  "description": "A dark, picture-first theme for Jellyfin 12 on computers, phones and TVs",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "build": "node build.mjs",
+    "preview": "node preview.mjs"
+  }
+}

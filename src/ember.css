@@ -1,0 +1,868 @@
+/* Ember, a theme for Jellyfin 12. https://github.com/Osysyy/jellyfin-ember
+   Near-black ground, one soft orange accent, large rounded posters, pictures first.
+   The accent is kept for three jobs only: the main action, progress, and what is selected or focused. */
+
+:root {
+  --hm-v: 1;   /* raise together with STYLES in ember.js when the two change together */
+  --hm-ground: #0b0c0e;
+  --hm-panel: #17181b;
+  --hm-raised: #222428;
+  --hm-raised-hover: #2e3136;
+  --hm-line: rgba(249, 249, 246, .1);
+  --hm-text: #f9f9f6;
+  --hm-muted: #b3b5ae;
+  /* To change the colour, set these five in Custom CSS. Anything on the accent is black, never white:
+     black on this orange is 9:1, white only 2.3:1. Pick a light enough colour to keep that true. */
+  --hm-accent: #f2955c;
+  --hm-accent-hover: #f8ae82;
+  --hm-accent-press: #d97f48;
+  --hm-accent-rgb: 242 149 92;
+  --hm-on-accent: #000;
+  --hm-poster: 14px;
+  --hm-bar: 80px;   /* height of the top bar on computers */
+  --hm-font: "Ember Sans", "Noto Sans", "Helvetica Neue", Arial, sans-serif;
+  --hm-ease: cubic-bezier(.16, 1, .3, 1);
+}
+
+:root, [data-theme] {
+  --jf-palette-primary-main: var(--hm-accent) !important;
+  --jf-palette-primary-light: var(--hm-accent-hover) !important;
+  --jf-palette-primary-dark: var(--hm-accent-press) !important;
+  --jf-palette-primary-mainChannel: var(--hm-accent-rgb) !important;
+  --jf-palette-primary-contrastText: var(--hm-on-accent) !important;
+  --jf-palette-secondary-main: var(--hm-accent) !important;
+  --jf-palette-secondary-dark: var(--hm-accent-press) !important;
+  --jf-palette-secondary-mainChannel: var(--hm-accent-rgb) !important;
+  --jf-palette-secondary-contrastText: var(--hm-on-accent) !important;
+  --jf-palette-background-default: var(--hm-ground) !important;
+  --jf-palette-background-paper: var(--hm-panel) !important;
+  --jf-palette-AppBar-defaultBg: var(--hm-ground) !important;
+  --jf-palette-AppBar-transparentBg: transparent !important;
+  --jf-palette-text-primary: var(--hm-text) !important;
+  --jf-palette-text-secondary: var(--hm-muted) !important;
+  --jf-palette-divider: var(--hm-line) !important;
+  --jf-palette-Button-inheritContainedBg: var(--hm-raised) !important;
+  --jf-palette-Button-inheritContainedHoverBg: var(--hm-raised-hover) !important;
+  --jf-palette-FilledInput-bg: var(--hm-panel) !important;
+  --jf-palette-FilledInput-borderColor: var(--hm-line) !important;
+  --jf-palette-SnackbarContent-bg: var(--hm-raised) !important;
+  --jf-palette-SnackbarContent-color: var(--hm-text) !important;
+  --jf-card-borderRadius: var(--hm-poster) !important;
+}
+
+/* ---------- Type and page ---------- */
+
+html, body, button, input, select, textarea, h1, h2, h3, h4,
+.MuiTypography-root, .MuiButton-root, .MuiMenuItem-root, .MuiInputBase-root,
+.emby-button, .emby-input, .emby-select, .emby-textarea, .sectionTitle, .actionSheetTitle {
+  font-family: var(--hm-font) !important;
+}
+html, .skinHeader { color: var(--hm-text); }
+html { background-color: var(--hm-ground); -webkit-font-smoothing: antialiased; }
+* { scrollbar-color: #3a3d42 #0b0c0e; }
+::selection { background: var(--hm-accent); color: var(--hm-on-accent); }
+input, textarea { caret-color: var(--hm-accent); }
+h1, h2, h3, .sectionTitle, .itemName { letter-spacing: -.02em; text-wrap: balance; }
+.mediaInfoItem, .cardText-secondary, .itemMiscInfo, .osdTimeText { font-variant-numeric: tabular-nums; }
+
+/* ---------- Top bar ----------
+   Logo, the pages as pills in the middle with an orange dot on the open one, then search, a divider and the rest. */
+
+.MuiAppBar-root.mui-fixed {
+  background: linear-gradient(to bottom, rgba(11, 12, 14, .82), rgba(11, 12, 14, 0)) !important;
+  transition: background-color .3s linear;
+}
+.hm-scrolled .MuiAppBar-root.mui-fixed {
+  background: rgba(11, 12, 14, .92) !important; box-shadow: 0 1px 0 var(--hm-line) !important;
+  -webkit-backdrop-filter: blur(26px) saturate(1.4); backdrop-filter: blur(26px) saturate(1.4);
+}
+.skinHeader-withBackground { background-color: var(--hm-ground); }
+
+.layout-desktop .MuiAppBar-root .MuiToolbar-root:first-child { min-height: var(--hm-bar); }
+.layout-desktop .MuiAppBar-root .MuiStack-root { gap: 4px; }
+.layout-desktop .MuiAppBar-root .MuiStack-root > .MuiButton-sizeMedium .MuiButton-startIcon { display: none; }
+.MuiAppBar-root .MuiButton-sizeLarge { font-size: 23px; font-weight: 700; letter-spacing: -.035em; text-transform: none; white-space: nowrap; }
+.MuiAppBar-root .MuiButton-sizeLarge:hover { background: none; }
+.layout-desktop .MuiAppBar-root .MuiStack-root > .MuiButton-sizeLarge { margin-left: -10px; }   /* lines the logo up with the page */
+.MuiAppBar-root .MuiButton-sizeLarge img { content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M13.9 3.2 4.6 10.5A4.2 4.2 0 0 0 3 13.8v10.7A4.5 4.5 0 0 0 7.5 29h17a4.5 4.5 0 0 0 4.5-4.5V13.8c0-1.3-.6-2.5-1.6-3.3l-9.3-7.3a3.4 3.4 0 0 0-4.2 0z' fill='%23f2955c'/%3E%3Cpath d='M13 12.6v9.2c0 .8.9 1.3 1.6.9l7.2-4.6c.6-.4.6-1.3 0-1.7l-7.2-4.6c-.7-.5-1.6 0-1.6.8z' fill='%23000'/%3E%3C/svg%3E"); width: 34px !important; height: 34px !important; }
+.MuiAppBar-root .MuiButton-sizeLarge .MuiButton-startIcon { width: auto; height: auto; margin-right: 10px; }
+
+.hm-nav { display: none; }
+.hm-nav-on .hm-nav { display: flex; align-items: center; gap: 4px; min-width: 0; }
+.layout-desktop .hm-nav { flex: 1 1 auto; justify-content: center; justify-content: safe center; overflow-x: auto; scrollbar-width: none; }
+.layout-desktop .hm-nav::-webkit-scrollbar { display: none; }
+.hm-nav a {
+  position: relative; display: inline-flex; flex: none; align-items: center; gap: 7px; box-sizing: border-box; height: 42px; padding: 0 15px; border-radius: 999px;
+  color: #c9cbc4; text-decoration: none; white-space: nowrap; font: 700 15px/1 var(--hm-font); letter-spacing: -.01em;
+  transition: background-color .2s linear, color .2s linear;
+}
+.hm-nav a:hover { color: var(--hm-text); background: rgba(249, 249, 246, .07); }
+.hm-nav a[aria-current] { color: var(--hm-text); background: var(--hm-raised); box-shadow: inset 0 0 0 1px rgba(249, 249, 246, .09); }
+.hm-nav a[aria-current]::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--hm-accent); }
+.hm-nav svg { width: 17px; height: 17px; }
+.hm-nav a[aria-current] svg { display: none; }   /* the dot takes its place */
+
+/* Keeps logo, pills, icons in that order while Jellyfin redraws the bar, as when a tablet is turned. */
+.MuiToolbar-root > .hm-brand { order: 1; }
+.MuiToolbar-root > .hm-nav { order: 2; }
+.layout-desktop.hm-nav-on .MuiAppBar-root .MuiToolbar-root > .MuiBox-root { order: 3; }
+
+@media (min-width: 900px) {
+  /* Our pills replace Jellyfin's own links, which cannot be put in this order or marked this way. */
+  .hm-nav-on .MuiAppBar-root .MuiStack-root > .MuiButton-sizeMedium { display: none; }
+  .hm-nav-on .MuiAppBar-root .MuiToolbar-root > .MuiBox-root { flex-grow: 0; flex-shrink: 0; }
+}
+@media (max-width: 899px) { .layout-desktop .hm-nav { display: none; } }
+.layout-desktop .hm-brand { display: none; }
+.hm-brand { align-items: center; gap: 8px; flex: none; color: var(--hm-text); text-decoration: none; font: 700 17px/1 var(--hm-font); letter-spacing: -.03em; white-space: nowrap; }
+.hm-brand svg { width: 27px; height: 27px; flex: none; }
+.hm-brand span { overflow: hidden; max-width: 11em; text-overflow: ellipsis; line-height: 1.3; }
+.layout-mobile .hm-brand { display: flex; }
+.layout-mobile .MuiToolbar-root > .hm-brand { order: 0; }   /* beside the menu button, where it sits on computers too */
+@media (max-width: 899px) { .layout-desktop .hm-brand { display: flex; font-size: 20px; } .layout-desktop .hm-brand svg { width: 30px; height: 30px; } }
+@media (max-width: 385px) { .layout-mobile .hm-brand span { display: none; } }
+@media (max-width: 1320px) { .hm-nav a { padding: 0 11px; font-size: 14px; } }
+@media (max-width: 1160px) {
+  .layout-desktop .hm-nav a[href$="tab=1"] span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .hm-nav a { padding: 0 9px; }
+  .hm-nav-on .MuiAppBar-root .MuiButton-sizeLarge { min-width: 0; font-size: 0; }
+  .hm-nav-on .MuiAppBar-root .MuiButton-sizeLarge .MuiButton-startIcon { margin-right: 0; }
+}
+
+.MuiAppBar-root .MuiIconButton-root:hover { background: rgba(249, 249, 246, .08); }
+.layout-desktop .MuiAppBar-root .MuiIconButton-sizeLarge { width: 42px; height: 42px; padding: 0; }
+.layout-desktop .MuiAppBar-root .MuiIconButton-sizeLarge > svg, .layout-desktop .MuiAppBar-root .MuiBadge-root > svg { width: 21px; height: 21px; }
+.layout-desktop .MuiAppBar-root a.MuiIconButton-root[href^="#/search"] { order: -1; margin-right: 21px; overflow: visible; }
+.layout-desktop .MuiAppBar-root a.MuiIconButton-root[href^="#/search"] > svg { width: 24px; height: 24px; }
+.layout-desktop .MuiAppBar-root a.MuiIconButton-root[href^="#/search"]::after { content: ""; position: absolute; top: 11px; right: -11px; width: 1px; height: 20px; background: rgba(249, 249, 246, .16); }
+.MuiAppBar-root .MuiAvatar-root {
+  box-sizing: border-box; width: 38px; height: 38px; border: 1px solid rgba(249, 249, 246, .3); background: rgba(249, 249, 246, .1); color: var(--hm-text);
+}
+.layout-desktop .MuiAppBar-root .MuiBox-root:last-child { margin-left: 8px; }
+
+/* ---------- Posters and tiles ---------- */
+
+.cardBox .cardScalable { border-radius: var(--hm-poster); }
+.cardImageContainer, .cardContent, .cardPadder, .cardOverlayContainer, .blurhash-canvas {
+  border-radius: var(--hm-poster) !important;
+}
+.cardBox:not(.visualCardBox) .cardPadder { background-color: var(--hm-panel); }
+.cardPadder .cardImageIcon { color: #4a4d53; }
+
+.cardText { font-size: 1rem; font-weight: 500; line-height: 1.3; }
+.cardTextCentered, .cardTextCentered > .textActionButton { text-align: left !important; }
+.cardText { padding-left: 2px; }
+.cardText-first { padding-top: 10px; font-weight: 700; color: var(--hm-text); }
+.cardText-secondary { padding-top: 3px; font-size: .88rem; color: var(--hm-muted); }
+.hm-rating { margin-left: 8px; color: var(--hm-text); white-space: nowrap; }
+.hm-rating::before {
+  content: ""; display: inline-block; width: 11px; height: 11px; margin-right: 4px; vertical-align: -.5px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23f0c14b'%3E%3Cpath d='M12 1.8l3.1 6.6 7.1.9-5.2 5 1.3 7.2L12 18l-6.3 3.5L7 14.3l-5.2-5 7.1-.9z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.itemProgressBar { left: 10px; right: 10px; bottom: 10px; width: auto; height: 4px; border-radius: 4px; background: rgba(249, 249, 246, .3); overflow: hidden; }
+.innerCardFooterClear { background: none; }
+.itemProgressBarForeground { border-radius: 4px; background-color: var(--hm-accent) !important; }
+
+.cardIndicators .playedIndicator, .playedIndicator {
+  background: rgba(11, 12, 14, .82) !important; color: var(--hm-accent) !important;
+}
+/* Jellyfin's newer pages draw the same two things in their own way, in blue and black. */
+.itemLinearProgress { background: rgba(249, 249, 246, .3) !important; }
+.itemLinearProgress .MuiLinearProgress-bar { background: var(--hm-accent) !important; }
+.playedIndicator svg { fill: currentColor; }
+.countIndicator { background: rgba(11, 12, 14, .82) !important; color: var(--hm-text) !important; font-weight: 700; }
+
+.cardOverlayContainer {
+  background: linear-gradient(to top, rgba(11, 12, 14, .88), rgba(11, 12, 14, .1) 65%) !important;
+}
+.cardOverlayFab-primary {
+  background: var(--hm-accent) !important; color: var(--hm-on-accent) !important;
+  transition: transform .3s var(--hm-ease);
+}
+.cardOverlayFab-primary:hover { transform: scale(1.08); }
+
+@media (hover: hover) and (pointer: fine) {
+  .layout-desktop .card-hoverable .cardScalable { transition: transform .45s var(--hm-ease), box-shadow .45s var(--hm-ease); }
+  .layout-desktop .card-hoverable:hover .cardScalable { transform: translateY(-6px); box-shadow: 0 18px 32px -14px rgba(0, 0, 0, .9); }
+}
+
+/* ---------- Section headings ---------- */
+
+.sectionTitle, .sectionTitle-cards { font-size: 1.75rem; font-weight: 700; color: var(--hm-text); }
+.sectionTitleTextButton, .sectionTitleTextButton > .sectionTitle { color: var(--hm-text); }
+.emby-scrollbuttons-button { background: var(--hm-raised); color: var(--hm-text); border-radius: 50%; }
+.emby-scrollbuttons-button:hover:not(:disabled) { background: var(--hm-raised-hover) !important; color: var(--hm-text) !important; }
+.emby-scrollbuttons-button:disabled { opacity: .35; }
+
+/* ---------- Buttons, fields, menus ---------- */
+
+.raised, .button-submit, .emby-button.raised, .fab, .MuiButton-contained { border-radius: 999px; font-weight: 700; }
+/* The accent stays with the main button; other buttons only brighten when selected. */
+.raised:focus:not(.button-submit), .fab:focus, a[data-role=button]:focus { background: var(--hm-raised-hover); color: var(--hm-text); }
+.raised:not(.button-submit) { color: var(--hm-text); }
+.emby-input, .emby-textarea, .emby-select-withcolor {
+  border-radius: 12px; border-width: 1px; background: var(--hm-panel);
+}
+.emby-input, .emby-select-withcolor { min-height: 44px; padding-left: 14px; }
+.MuiPaper-rounded, .MuiMenu-paper, .MuiPopover-paper, .actionSheet, .dialog, .toast { border-radius: 16px !important; }
+.MuiMenu-paper, .MuiPopover-paper, .actionSheet { background: var(--hm-raised) !important; background-image: none !important; border: 1px solid var(--hm-line); }
+.actionSheetMenuItem:hover, .MuiMenuItem-root:hover { background: rgba(249, 249, 246, .08) !important; }
+
+:root .card { contain: layout style; }   /* so a highlight around a poster is not cut off at the card's edge */
+a:focus-visible, button:focus-visible, .MuiButtonBase-root:focus-visible, .emby-select:focus-visible {
+  outline: 2px solid var(--hm-accent) !important; outline-offset: 2px;
+}
+.MuiTouchRipple-ripplePulsate { display: none; }   /* a grey blob behind whatever is highlighted; the ring is enough */
+/* Where there is no room around a control, the ring goes inside it. */
+.hm-nav a:focus-visible, .hm-tabs a:focus-visible, .MuiIconButton-root:focus-visible, .MuiToggleButton-root:focus-visible { outline-offset: -2px; }
+.MuiButtonGroup-root .MuiButton-contained:focus-visible { outline-color: #000 !important; outline-offset: -5px; }
+.cardText a:focus-visible { outline: 0 !important; color: var(--hm-accent); text-decoration: underline; text-underline-offset: 3px; }
+/* Keep what is highlighted clear of the top bar, the phone's tab bar and the screen's edge. */
+html:not(.layout-tv) { scroll-padding: 90px 0 20px; }
+html.hm-tabs-on { scroll-padding-bottom: 100px; }
+
+.checkboxOutline { border-radius: 6px; }
+.checkboxIcon, .checkboxIcon-checked { color: var(--hm-on-accent) !important; }
+
+.MuiDrawer-paper { background: var(--hm-panel) !important; background-image: none !important; border-right: 1px solid var(--hm-line); }
+.MuiListSubheader-root { font-family: var(--hm-font) !important; background: none !important; color: var(--hm-muted) !important; }
+.MuiDrawer-paper .MuiListItemButton-root { margin: 2px 8px; border-radius: 12px; }
+.MuiDrawer-paper .MuiListItemButton-root.Mui-selected { background: rgba(249, 249, 246, .12) !important; }
+.button-link { color: var(--hm-text); }
+
+/* ---------- Home: order of the rows ---------- */
+
+.homeSectionsContainer { display: flex; flex-direction: column; overflow-x: clip; }
+/* ember.js marks the rows, because everyone can choose their own order in Settings > Home. */
+.homeSectionsContainer > [data-hm-row="watching"] { order: -9; }      /* Continue Watching and Next Up */
+.homeSectionsContainer > [data-hm-row="libraries"] { order: -7; }     /* the libraries, as a compact strip */
+.layout-desktop .homeSectionsContainer > [data-hm-row="libraries"] { order: 9; }   /* the top bar already lists them */
+.homeSectionsContainer > .hm-universes { order: -6; }
+.homeSectionsContainer > .hm-wall { order: -5; }
+.homeSectionsContainer [data-hm-row="libraries"] .cardText { display: none; }
+.layout-desktop .homeSectionsContainer [data-hm-row="libraries"] .card { width: 15.2vw !important; }
+.homeSectionsContainer .verticalSection { margin-bottom: 20px; }
+
+/* ---------- Home: Universes and the library wall (built by ember.js) ---------- */
+
+.hm-universes, .hm-wall { --side: 3.3%; margin: 20px 0 44px; }
+.hm-wall { padding: 0 var(--side); }
+.hm-universes .hm-head { padding: 0 var(--side); }
+.hm-head { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin-bottom: 18px; }
+.hm-h2 { margin: 0; font-size: 1.75rem; font-weight: 700; line-height: 1.15; letter-spacing: -.02em; color: var(--hm-text); }
+.hm-count { padding-top: .45em; font-size: .95rem; font-weight: 500; color: var(--hm-muted); font-variant-numeric: tabular-nums; }
+.hm-steps, .hm-tools { display: flex; align-items: center; gap: 10px; margin-left: auto; }
+.hm-round {
+  display: grid; place-items: center; flex: none; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%;
+  background: var(--hm-raised); color: var(--hm-text); cursor: pointer; transition: background-color .2s linear, opacity .2s linear;
+}
+.hm-round:hover { background: var(--hm-raised-hover); }
+.hm-round:disabled { opacity: .35; cursor: default; }
+.hm-round svg { width: 22px; height: 22px; }
+
+.hm-row { display: flex; gap: 16px; padding: 6px var(--side); margin: -6px 0; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding: 0 var(--side); scrollbar-width: none; }
+.hm-row::-webkit-scrollbar { display: none; }
+.hm-universe {
+  position: relative; flex: none; width: clamp(220px, 21.6vw, 400px); aspect-ratio: 16 / 9; overflow: hidden; scroll-snap-align: start;
+  border-radius: var(--hm-poster); background: var(--hm-panel); color: var(--hm-text); text-decoration: none; isolation: isolate;
+}
+.hm-universe img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; transition: transform .7s var(--hm-ease); }
+.hm-universe::after { content: ""; position: absolute; top: 0; right: 0; bottom: 0; left: 0; background: linear-gradient(to top, rgba(11, 12, 14, .92) 0, rgba(11, 12, 14, .3) 45%, rgba(11, 12, 14, 0) 70%); }
+.hm-universe-name, .hm-universe-count { position: absolute; left: 16px; right: 16px; z-index: 1; }
+.hm-universe-name { bottom: 34px; font-size: 1.2rem; font-weight: 700; line-height: 1.15; letter-spacing: -.02em; text-wrap: balance; }
+.hm-universe-count { bottom: 13px; font-size: .88rem; font-weight: 500; color: #dcddd6; font-variant-numeric: tabular-nums; }
+
+.hm-filters { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px; margin-bottom: 22px; }
+.hm-types, .hm-menus { display: flex; gap: 8px; }
+.hm-chip {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px; box-sizing: border-box; min-height: 44px; padding: 0 18px;
+  border: 0; border-radius: 999px; background: var(--hm-panel); color: var(--hm-text); cursor: pointer;
+  font: 700 15px/1 var(--hm-font); white-space: nowrap; transition: background-color .2s linear, color .2s linear;
+}
+.hm-chip:hover { background: var(--hm-raised); }
+.hm-chip svg { width: 20px; height: 20px; margin-right: -6px; color: var(--hm-muted); transition: transform .3s var(--hm-ease); }
+.hm-chip[aria-expanded="true"] { background: var(--hm-raised-hover); }
+.hm-chip[aria-expanded="true"] svg { transform: rotate(180deg); }
+.hm-chip[aria-pressed="true"] { background: var(--hm-accent); color: var(--hm-on-accent); }
+.hm-menu .hm-chip.is-on { background: var(--hm-raised-hover); }
+.hm-menu { position: relative; }
+.hm-menu-list {
+  position: absolute; top: calc(100% + 8px); left: 0; z-index: 30; scroll-margin: 90px 0; box-sizing: border-box; min-width: 210px; padding: 8px;
+  border: 1px solid var(--hm-line); border-radius: 18px; background: var(--hm-raised); box-shadow: 0 22px 44px -12px rgba(0, 0, 0, .75);
+}
+.hm-menu-list.from-right { left: auto; right: 0; }
+.hm-menu-list[hidden], .hm-none[hidden], .hm-btn.hm-more[hidden] { display: none; }
+.hm-option {
+  display: flex; align-items: center; gap: 10px; box-sizing: border-box; width: 100%; min-height: 44px; padding: 0 14px 0 10px; border: 0; border-radius: 11px;
+  background: none; color: var(--hm-text); text-align: left; cursor: pointer; font: 500 15px/1.2 var(--hm-font); white-space: nowrap;
+}
+.hm-option svg { flex: none; width: 18px; height: 18px; color: var(--hm-accent); visibility: hidden; }
+.hm-option[aria-checked="true"] { font-weight: 700; }
+.hm-option[aria-checked="true"] svg { visibility: visible; }
+.hm-option:hover { background: rgba(249, 249, 246, .08); }
+
+.hm-find { position: relative; display: block; }
+.hm-find svg { position: absolute; top: 12px; left: 16px; width: 20px; height: 20px; color: var(--hm-muted); pointer-events: none; }
+.hm-find input {
+  box-sizing: border-box; width: clamp(180px, 20vw, 300px); height: 44px; padding: 0 16px 0 44px; border: 1px solid transparent; border-radius: 999px; outline: 0;
+  background: var(--hm-panel); color: var(--hm-text); font: 500 15px/1 var(--hm-font);
+}
+.hm-find input::placeholder { color: var(--hm-muted); opacity: 1; }
+.emby-input::placeholder, .emby-textarea::placeholder, .MuiInputBase-input::placeholder { color: var(--hm-muted) !important; opacity: 1 !important; }
+.hm-find input:focus { border-color: var(--hm-accent); }
+@media (hover: hover) and (pointer: fine) { .hm-find input { padding-right: 46px; } }
+.hm-key {
+  position: absolute; top: 10px; right: 12px; display: grid; place-items: center; box-sizing: border-box; width: 24px; height: 24px; border: 1px solid rgba(249, 249, 246, .18); border-radius: 7px;
+  color: var(--hm-muted); font: 700 13px/1 var(--hm-font); pointer-events: none;
+}
+.hm-find:focus-within .hm-key { display: none; }
+@media (hover: none), (max-width: 800px) { .hm-key { display: none; } }
+.hm-find input::-webkit-search-cancel-button { filter: invert(1) grayscale(1); }
+.hm-btn.hm-surprise { height: 44px; padding: 0 20px 0 16px; font-size: 15px; background: var(--hm-raised); }
+.hm-btn.hm-surprise:disabled { opacity: .4; cursor: default; }
+
+.hm-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 28px 18px; }
+.hm-card { display: block; min-width: 0; color: var(--hm-text); text-decoration: none; }
+.hm-card-pic { position: relative; aspect-ratio: 2 / 3; overflow: hidden; border-radius: var(--hm-poster); background: var(--hm-panel); }
+.hm-card-pic > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.hm-card-name { margin-top: 11px; font-size: 1rem; font-weight: 700; line-height: 1.3; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hm-card-line { display: flex; align-items: center; gap: 10px; margin-top: 3px; font-size: .88rem; font-weight: 500; color: var(--hm-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.hm-card-line .hm-rating { margin-left: auto; }
+.hm-len:empty { display: none; }
+.hm-card-line > .hm-len:first-child::before { display: none; }
+.hm-len::before { content: ""; display: inline-block; width: 3px; height: 3px; margin-right: 8px; border-radius: 50%; background: currentColor; opacity: .7; vertical-align: .22em; }
+.hm-card-line { gap: 8px; }
+.cardText-secondary .hm-len { margin-left: 8px; }
+.itemDetailPage .cardText-secondary .hm-len { display: none; }   /* small posters: the rating matters more */
+.hm-seen { position: absolute; top: 10px; right: 10px; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: rgba(11, 12, 14, .82); color: var(--hm-accent); }
+.hm-seen svg { width: 18px; height: 18px; }
+.hm-bar { position: absolute; left: 10px; right: 10px; bottom: 10px; height: 4px; border-radius: 4px; background: rgba(249, 249, 246, .3); overflow: hidden; }
+.hm-bar span { display: block; height: 100%; border-radius: 4px; background: var(--hm-accent); }
+/* Library pages and folders use the same wall, in place of Jellyfin's list and its line of small buttons. */
+[data-hm-own] > :not(.hm-lib) { display: none !important; }
+.hm-own .MuiAppBar-root .MuiButtonGroup-root:has([data-testid="FilterAltIcon"], [data-testid="NavigateBeforeIcon"]) { display: none; }
+.hm-own .MuiAppBar-root .MuiToolbar-root:nth-of-type(2) .MuiChip-root { display: none; }   /* a second count */
+.layout-mobile.hm-own .MuiAppBar-root .MuiToolbar-root:nth-of-type(2) > .MuiStack-root { flex: 0 0 auto; margin-left: auto; }
+.layout-mobile.hm-own .MuiAppBar-root .MuiToolbar-root:nth-of-type(2) > .MuiBox-root:empty { display: none; }
+.MuiToolbar-root > .hm-head { flex: 1; flex-wrap: nowrap; margin: 0 14px 0 4px; }
+.MuiToolbar-root > .hm-head .hm-h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.MuiToolbar-root > .hm-head .hm-count { padding: 0; }
+.MuiToolbar-root:has(> .hm-head) > .MuiBox-root:empty { display: none; }
+/* Where Jellyfin's own line of buttons remains (Suggestions, Collections and so on), it starts at the left like the filters do. */
+.libraryPage .flex.justify-content-center.flex-wrap-wrap { justify-content: flex-start; gap: 10px; }
+.libraryPage .flex.justify-content-center.flex-wrap-wrap > .paging { order: 9; margin: 0 .6em; color: var(--hm-muted); }
+.libraryPage .flex.justify-content-center.flex-wrap-wrap button:not(:focus) { background: var(--hm-panel); }
+.libraryPage .flex.justify-content-center.flex-wrap-wrap button.button-flat { margin: 0; padding: .7em 1.2em; border-radius: 999px; }
+.libraryPage .itemsContainer ~ .flex.justify-content-center:not(:has(button)), .pageTabContent:has(.hm-empty) > .flex { display: none; }
+.hm-wall.hm-lib { margin: 8px 0 0; padding-bottom: 44px; }   /* padding, because a margin here can't be scrolled to */
+.hm-tabs-on .hm-wall.hm-lib { padding-bottom: 120px; }   /* clear of the phone's tab bar */
+.hm-lib:not(.is-named) .hm-h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }   /* the page already says it above */
+.hm-lib:not(.is-named) .hm-count { padding-top: 0; font-size: 1.05rem; }
+.hm-head.is-bare { margin: 0; }
+.hm-types .hm-count { align-self: center; margin-left: .6em; padding: 0; }
+.hm-option[hidden] { display: none; }
+.hm-grid.is-wide { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.hm-grid.is-wide .hm-card-pic { aspect-ratio: 16 / 9; }
+.hm-cell { position: relative; min-width: 0; }
+.hm-card-blank { position: absolute; top: 0; right: 0; bottom: 0; left: 0; display: flex; align-items: center; justify-content: center; color: var(--hm-muted); }
+.hm-card-blank svg { width: 30%; max-width: 64px; }
+html:not(.layout-tv) .hm-cell .hm-card-name { padding-right: 30px; }
+.hm-card-menu {
+  position: absolute; right: -8px; bottom: 16px; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--hm-muted); cursor: pointer;
+}
+.hm-grid:not(.has-menu) .hm-card-menu { display: none; }
+.hm-card-menu svg { display: block; width: 22px; height: 22px; margin: auto; }
+.hm-card-menu:hover { background: var(--hm-raised); color: var(--hm-text); }
+.hm-none { padding: 40px 0; text-align: center; }
+.hm-none p { margin: 0 0 18px; font-size: 1.08rem; color: var(--hm-text); }
+.hm-btn.hm-more { display: flex; margin: 32px auto 0; background: var(--hm-raised); }
+.hm-empty { display: flex; flex-direction: column; align-items: center; padding: 17vh 20px 40px; text-align: center; }
+.hm-empty > svg { width: 54px; height: 54px; margin-bottom: 20px; color: var(--hm-muted); }
+.hm-empty p { max-width: 42ch; margin: 10px 0 26px; font-size: 1.08rem; line-height: 1.5; color: var(--hm-muted); }
+.hm-heart[aria-pressed="true"] { color: var(--hm-accent); }
+.hm-heart[aria-pressed="true"] .hm-fill { fill: currentColor; }
+
+@media (hover: hover) and (pointer: fine) {
+  .layout-desktop .hm-card-pic { transition: transform .45s var(--hm-ease), box-shadow .45s var(--hm-ease); }
+  .layout-desktop .hm-card:hover .hm-card-pic { transform: translateY(-6px); box-shadow: 0 18px 32px -14px rgba(0, 0, 0, .9); }
+  .layout-desktop .hm-universe:hover img { transform: scale(1.05); }
+}
+@media (min-width: 1750px) { .layout-desktop .hm-grid { grid-template-columns: repeat(8, minmax(0, 1fr)); } }
+@media (max-width: 1180px) { .hm-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+@media (max-width: 950px) { .hm-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 800px) {
+  .hm-universes, .hm-wall { --side: 16px; margin: 12px 0 32px; }
+  .hm-h2 { font-size: 1.4rem; }
+  .hm-steps { display: none; }
+  .hm-row { gap: 12px; }
+  .hm-universe { width: 62vw; max-width: 300px; }
+  .hm-tools { width: 100%; margin: 0; }
+  .hm-find { flex: 1; }
+  .hm-find input { width: 100%; }
+  .hm-filters { gap: 10px; margin-bottom: 18px; }
+  /* Both filter rows slide sideways under a finger; the menus open downwards, so that row must not clip them. */
+  .hm-types { width: calc(100% + 32px); margin: -6px -16px; padding: 6px 16px; overflow-x: auto; scroll-padding: 0 16px; scrollbar-width: none; }   /* 6px so a highlight is not cut off */
+  .hm-types::-webkit-scrollbar { display: none; }
+  .hm-menus { flex-wrap: wrap; width: 100%; gap: 6px; }   /* long choices move to a second line */
+  .hm-menu { flex: 1 1 auto; }
+  .hm-menu .hm-chip { width: 100%; padding: 0 10px; gap: 3px; font-size: 14px; }
+  .hm-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 12px; }
+  .hm-grid.is-wide { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hm-card-name { margin-top: 8px; font-size: 14px; }
+  .hm-card-line { font-size: 12.5px; }
+  .hm-card-line .hm-len, .cardText-secondary .hm-len { display: none; }
+}
+
+/* ---------- Tiles under the banner ---------- */
+
+.hm-tiles { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 14px; margin: 0 3.3% 36px; }
+.hm-tile {
+  position: relative; display: flex; align-items: center; gap: 16px; box-sizing: border-box; min-width: 0; height: 82px; padding: 0 20px; overflow: hidden;
+  border: 1px solid rgba(249, 249, 246, .1); border-radius: 18px; background-color: #17181b; color: var(--hm-text); cursor: pointer;
+  font: 700 17px/1.15 var(--hm-font); letter-spacing: -.02em; text-align: left; transition: border-color .2s linear, background-color .2s linear;
+}
+.hm-tile svg { flex: none; width: 50px; height: 50px; pointer-events: none; transition: transform .7s var(--hm-ease); }
+.hm-tile-surprise { background-image: linear-gradient(100deg, rgb(var(--hm-accent-rgb) / .16), rgb(var(--hm-accent-rgb) / 0) 62%); }
+.hm-tile-tonight { background-image: linear-gradient(100deg, rgba(137, 118, 245, .2), rgba(137, 118, 245, 0) 62%); }
+.hm-tile-universes { background-image: linear-gradient(100deg, rgba(226, 92, 148, .18), rgba(226, 92, 148, 0) 62%); }
+.hm-tile-sharp { background-image: linear-gradient(100deg, rgba(92, 200, 242, .16), rgba(92, 200, 242, 0) 62%); }
+.hm-tile:active { background-color: #101113; }
+@media (hover: hover) and (pointer: fine) {
+  .hm-tile:hover { border-color: rgba(249, 249, 246, .28); background-color: #1d1f22; }
+  .hm-tile:hover svg { transform: rotate(-10deg) scale(1.1); }
+}
+@media (max-width: 930px) { .hm-tile { gap: 11px; padding: 0 14px; font-size: 15px; } .hm-tile svg { width: 38px; height: 38px; } }
+@media (max-width: 800px) {
+  .hm-tiles { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 6px 16px 26px; }
+  .hm-tile { gap: 11px; height: 66px; padding: 0 13px; border-radius: 16px; font-size: 15px; }
+  .hm-tile svg { width: 38px; height: 38px; }
+}
+
+/* ---------- A page of posters over the home page: Tonight, In 4K ---------- */
+
+.hm-sheet { position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 1400; overflow-y: auto; overscroll-behavior: contain; background: #0b0c0e; color: var(--hm-text); animation: hm-in .25s linear; }
+.hm-sheet-in { box-sizing: border-box; max-width: 1500px; margin: 0 auto; padding: max(34px, env(safe-area-inset-top)) 3.3% 60px; }
+.hm-sheet-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; margin-bottom: 22px; }
+.hm-sheet-title { margin: 0; font-size: clamp(30px, 3.6vw, 48px); font-weight: 700; line-height: 1.05; letter-spacing: -.035em; }
+.hm-sheet-lead { margin: 10px 0 0; font-size: 16px; line-height: 1.45; color: var(--hm-muted); font-variant-numeric: tabular-nums; }
+.hm-sheet-lead:empty { display: none; }
+.hm-sheet-chips { flex-wrap: wrap; margin-bottom: 26px; font-variant-numeric: tabular-nums; }
+.hm-sheet .hm-none { font-size: 1.08rem; color: var(--hm-text); }
+@media (max-width: 800px) {
+  .hm-sheet-in { padding: max(20px, env(safe-area-inset-top)) 16px 40px; }
+  .hm-sheet-chips { flex-wrap: nowrap; }
+  .hm-sheet-chips .hm-chip { flex: none; }
+}
+
+/* ---------- Surprise me ---------- */
+
+.hm-locked, .hm-locked body { overflow: hidden !important; }
+.hm-wheel {
+  --u: max(1vmin, .6vmax);
+  position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 1400; overflow: hidden; overflow: clip; background: #0b0c0e; color: var(--hm-text);
+  animation: hm-in .35s linear;
+}
+@keyframes hm-in { from { opacity: 0; } }
+.hm-wheel-art { position: absolute; top: 0; right: 0; bottom: 0; left: 0; opacity: 0; transition: opacity .9s linear; }
+.hm-wheel-art img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
+.is-landed .hm-wheel-art { opacity: .55; }
+.hm-wheel-stage { position: absolute; top: 37%; left: 50%; width: 0; height: 0; }
+.hm-ring { position: absolute; top: 0; left: 0; width: 0; height: 0; will-change: transform; transition: opacity .9s linear; }
+.hm-ring img { position: absolute; border-radius: calc(var(--u) * 1); object-fit: cover; opacity: 0; transition: opacity .3s linear; }
+.hm-ring img.is-in { opacity: 1; }
+.hm-ring-1 { opacity: .85; } .hm-ring-2 { opacity: .5; } .hm-ring-3 { opacity: .26; }
+.hm-ring-1 img { width: calc(var(--u) * 11); height: calc(var(--u) * 16.5); margin: calc(var(--u) * -8.25) 0 0 calc(var(--u) * -5.5); }
+.hm-ring-2 img { width: calc(var(--u) * 12); height: calc(var(--u) * 18); margin: calc(var(--u) * -9) 0 0 calc(var(--u) * -6); }
+.hm-ring-3 img { width: calc(var(--u) * 13); height: calc(var(--u) * 19.5); margin: calc(var(--u) * -9.75) 0 0 calc(var(--u) * -6.5); }
+.is-landed .hm-ring-1 { opacity: .4; } .is-landed .hm-ring-2 { opacity: .2; } .is-landed .hm-ring-3 { opacity: .1; }
+.is-landed.has-art .hm-ring { opacity: 0; }   /* the film's own picture takes over */
+.hm-wheel-stage::after {   /* keeps the words readable over the posters */
+  content: ""; position: absolute; top: calc(var(--u) * 4); left: -100vw; width: 200vw; height: 100vh; pointer-events: none;
+  background: linear-gradient(to bottom, rgba(11, 12, 14, 0) 0, rgba(11, 12, 14, .94) 27vh, #0b0c0e 40vh);
+}
+.hm-wheel-centre {
+  position: absolute; z-index: 1; width: calc(var(--u) * 24); height: calc(var(--u) * 36); margin: calc(var(--u) * -18) 0 0 calc(var(--u) * -12);
+  border-radius: calc(var(--u) * 1.8); overflow: hidden; background: var(--hm-panel); box-shadow: 0 30px 60px -10px rgba(0, 0, 0, .85);
+  transform: scale(.86); transition: transform .8s var(--hm-ease);
+}
+.hm-wheel-centre img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.is-landed .hm-wheel-centre { transform: none; }
+.hm-wheel-words { position: absolute; right: 0; bottom: max(4.5vh, env(safe-area-inset-bottom)); left: 0; z-index: 2; padding: 0 20px; text-align: center; visibility: hidden; opacity: 0; transform: translateY(18px); }
+.is-landed .hm-wheel-words { visibility: visible; opacity: 1; transform: none; transition: opacity .5s linear, transform .8s var(--hm-ease); }
+.hm-wheel-title { margin: 0 auto; max-width: 22ch; font-size: clamp(28px, 4.2vw, 52px); font-weight: 700; line-height: 1.04; letter-spacing: -.035em; text-wrap: balance; }
+.hm-wheel .hm-hero-meta { justify-content: center; margin: 12px 0 22px; }
+.hm-wheel-actions, .hm-wheel-actions.itemsContainer { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.hm-wheel-close { position: absolute; top: max(20px, env(safe-area-inset-top)); right: 20px; z-index: 3; }
+.layout-tv .hm-wheel-title { font-size: 3.6vw; }
+.layout-tv .hm-wheel .hm-hero-meta { margin: .9vw 0 1.5vw; }
+.layout-tv .hm-wheel-actions, .layout-tv .hm-wheel-actions.itemsContainer { gap: 1.4vw; }
+
+/* ---------- Phone tab bar ---------- */
+
+.hm-tabs { display: none; }
+.hm-tabs-on .hm-tabs {
+  position: fixed; right: 0; bottom: 0; left: 0; z-index: 900; display: flex; justify-content: center; padding: 0 6px env(safe-area-inset-bottom);
+  background: #101113; border-top: 1px solid var(--hm-line);
+}
+.hm-tabs a {
+  flex: 1 1 0; min-width: 0; max-width: 130px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; height: 60px;
+  color: var(--hm-muted); text-decoration: none; font: 500 12px/1 var(--hm-font);
+}
+.hm-tabs svg { width: 24px; height: 24px; }
+.hm-tabs a[aria-current] { color: var(--hm-accent); font-weight: 700; }
+.hm-tabs-on body { padding-bottom: calc(60px + env(safe-area-inset-bottom)); }
+.hm-tabs-on .appfooter { bottom: calc(60px + env(safe-area-inset-bottom)) !important; }
+/* The tab bar already goes to the libraries, so the strip of them is not needed as well. */
+.hm-tabs-on .homeSectionsContainer > [data-hm-row="libraries"] { order: 9; }
+
+/* ---------- Home: big picture banner (built by ember.js) ---------- */
+
+.hm-hero {
+  position: relative; overflow: hidden; display: flex; align-items: flex-end;
+  height: min(74vh, 760px); min-height: 480px; margin: -48px 0 28px;
+  background: var(--hm-ground); isolation: isolate;
+}
+.hm-hero-art { position: absolute; top: 0; right: 0; bottom: 0; left: 0; z-index: -1; }
+.hm-hero-art img {
+  position: absolute; top: 0; right: 0; width: 100%; height: calc(100% - 2px);   /* ends inside the fade, or its last row shows as a line */
+  object-fit: cover; object-position: 50% 18%; opacity: 0; transform: scale(1.04);
+  transition: opacity 1s linear, transform 7s var(--hm-ease);
+}
+.hm-hero-art img.is-on { opacity: 1; transform: none; }
+.hm-hero-art::after {
+  content: ""; position: absolute; top: 0; right: 0; bottom: -1px; left: 0;
+  background:
+    linear-gradient(to bottom, rgba(11, 12, 14, .78) 0, rgba(11, 12, 14, 0) 20%),
+    linear-gradient(to top, #0b0c0e 1.5%, rgba(11, 12, 14, .74) 22%, rgba(11, 12, 14, 0) 58%),
+    linear-gradient(to right, rgba(11, 12, 14, .88) 0, rgba(11, 12, 14, .5) 34%, rgba(11, 12, 14, 0) 62%);
+}
+.layout-desktop .hm-hero { height: min(70vh, 740px); margin-top: calc(var(--hm-bar) * -1); }
+.hm-hero-copy.itemsContainer { display: block; box-sizing: border-box; width: min(600px, 48%); margin: 0 auto 0 0; padding: 0 0 56px 3.3%; }
+.hm-hero-title { display: block; margin: 0; min-height: 60px; }
+.hm-hero-title img { display: block; max-width: min(420px, 100%); max-height: 150px; object-fit: contain; object-position: left bottom; filter: drop-shadow(0 4px 14px rgba(0, 0, 0, .55)); }
+.hm-hero-title span { font-size: 52px; line-height: 1.02; font-weight: 700; letter-spacing: -.035em; }
+.hm-hero-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin: 20px 0 12px; padding: 0; list-style: none; font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.hm-hero-meta li { display: flex; align-items: center; }
+.hm-hero-meta li + li::before { content: ""; width: 4px; height: 4px; margin-right: 12px; border-radius: 50%; background: rgba(249, 249, 246, .5); }
+.hm-hero-meta .hm-rating { margin: 0; }
+.hm-hero-meta .hm-rating::before { width: 14px; height: 14px; margin-right: 6px; vertical-align: -1.5px; }
+.hm-hero-text {
+  margin: 0 0 24px; font-size: 16px; line-height: 1.5; color: #dcddd6; max-width: 56ch;
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden;
+}
+.hm-hero-actions { display: flex; gap: 10px; }
+.hm-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 9px; box-sizing: border-box;
+  height: 50px; padding: 0 26px; border: 0; border-radius: 999px; cursor: pointer; text-decoration: none;
+  font: 700 16px/1 var(--hm-font); color: var(--hm-text); background: rgba(46, 49, 54, .86);
+  transition: background-color .2s linear, transform .3s var(--hm-ease);
+}
+.hm-btn:hover { background: #3d4147; }
+.hm-btn:active { transform: scale(.97); }
+.hm-btn svg { width: 20px; height: 20px; flex: none; pointer-events: none; }
+.hm-btn-main { background: var(--hm-accent); color: var(--hm-on-accent); }
+.hm-btn-main:hover { background: var(--hm-accent-hover); }
+.hm-hero-nav { position: absolute; right: 3.3%; bottom: 56px; display: flex; align-items: center; gap: 10px; }
+.hm-hero-pause { width: 44px; height: 44px; padding: 0; }
+.hm-thumb {
+  width: 92px; height: 56px; padding: 0; border: 0; border-radius: 10px; overflow: hidden; cursor: pointer;
+  background: var(--hm-panel); opacity: .62; transition: opacity .3s linear;
+}
+.hm-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.hm-thumb:hover { opacity: 1; }
+.hm-thumb[aria-current="true"] { opacity: 1; box-shadow: 0 0 0 2px var(--hm-ground), 0 0 0 4px var(--hm-accent); }
+
+@media (max-width: 1100px) { .hm-thumb { width: 68px; height: 46px; } .hm-hero-copy.itemsContainer { width: min(520px, 54%); } }
+@media (max-width: 930px) { .hm-thumb { width: 48px; } }   /* leaves room for the buttons beside them */
+@media (max-width: 800px) {
+  .hm-hero { height: auto; min-height: 0; margin-bottom: 20px; padding-top: 74vw; flex-direction: column; align-items: stretch; }
+  .hm-hero-art { bottom: auto; height: 118vw; }
+  .hm-hero-art img { object-position: 50% 20%; }
+  .hm-hero-art::after { background: linear-gradient(to bottom, rgba(11, 12, 14, .7) 0, rgba(11, 12, 14, 0) 22%), linear-gradient(to top, #0b0c0e 1.5%, rgba(11, 12, 14, .86) 26%, rgba(11, 12, 14, 0) 66%); }
+  .hm-hero-copy.itemsContainer { width: auto; padding: 0 16px; }
+  .hm-hero-title { min-height: 0; }
+  .hm-hero-title img { max-width: 72vw; max-height: 26vw; margin: 0 auto; object-position: center bottom; }
+  .hm-hero-title span { display: block; font-size: 38px; text-align: center; }
+  .hm-hero-meta { justify-content: center; margin: 16px 0 10px; }
+  .hm-hero-meta li:nth-child(n + 5) { display: none; }   /* one genre, so it stays on one line */
+  .hm-hero-text { font-size: 15px; -webkit-line-clamp: 2; text-align: center; margin-bottom: 18px; }
+  .hm-hero-actions .hm-btn { flex: 1; padding: 0 12px; }
+  .hm-hero-actions .hm-btn-icon { flex: none; width: 50px; }
+  .hm-hero-nav { position: static; gap: 8px; padding: 18px 16px 4px; }
+  .hm-thumb { flex: 1; min-width: 0; height: 44px; }
+  .hm-hero-pause { flex: none; }
+}
+.hm-btn-icon { width: 50px; padding: 0; }
+
+/* ---------- Movie and show pages ---------- */
+
+.detailRibbon { background: none !important; }
+.detailLogo { background-position: left bottom; filter: drop-shadow(0 4px 14px rgba(0, 0, 0, .55)); }
+/* The logo already says the title. Episodes keep their name, because their logo is the show's. */
+.layout-desktop .detailLogo:not(.hide) ~ .detailPageWrapperContainer .nameContainer .itemName:only-child {
+  position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+.nameContainer .itemName { font-weight: 700; color: var(--hm-text); }
+.layout-desktop .detailRibbon .originalTitle { margin-top: 2px; font-size: 18px; font-weight: 500; letter-spacing: 0; color: var(--hm-muted); }
+.itemMiscInfo { font-size: 1rem; font-weight: 700; color: var(--hm-text); }
+.mediaInfoText { border-radius: 6px; border-color: rgba(249, 249, 246, .4); }
+
+.mainDetailButtons { gap: 10px; }
+.mainDetailButtons .detailButton {
+  display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box;
+  min-width: 3.36rem; height: 3.36rem; margin: 0; padding: 0; border-radius: 999px;
+  background: rgba(46, 49, 54, .86); color: var(--hm-text);
+  transition: background-color .2s linear;
+}
+.mainDetailButtons .detailButton:hover { background: #3d4147; color: var(--hm-text); }
+.mainDetailButtons .btnPlay { flex-direction: row; padding: 0 26px 0 20px; background: var(--hm-accent); color: var(--hm-on-accent); font-size: 1.08rem; font-weight: 700; }
+.mainDetailButtons .btnPlay:hover { background: var(--hm-accent-hover); color: var(--hm-on-accent); }
+.mainDetailButtons .btnPlay::after { content: attr(title); margin-left: 6px; }
+.mainDetailButtons .playstatebutton-icon-played { color: var(--hm-accent); }
+
+.detailSection { display: flex; flex-direction: column; }
+.detailSection > .detailSectionContent { order: 1; }
+.detailSection > .trackSelections { order: 2; margin-top: 24px; }
+.detailSection > .itemDetailsGroup { order: 3; }
+.detailSection .tagline { margin: 0 0 8px; font-size: 1.28rem; font-weight: 700; color: var(--hm-text); }
+.detailSection .overview { max-width: 72ch; margin: 0; font-size: 1.08rem; line-height: 1.6; color: #dcddd6; }
+.itemTags, .itemExternalLinks { margin-top: 14px; font-size: .88rem; line-height: 1.7; color: var(--hm-muted); }
+.itemTags .button-link, .itemExternalLinks .button-link { font-weight: 500; color: var(--hm-muted); }
+.itemDetailsGroup .button-link { font-weight: 500; color: var(--hm-text); }
+.button-link:hover { color: var(--hm-accent); text-decoration: underline; text-underline-offset: 3px; }
+.detailTrackSelect { padding-left: 14px !important; padding-right: 36px !important; text-overflow: ellipsis; }
+.trackSelections .selectContainer { align-items: center; margin-bottom: 8px; }
+.trackSelections .selectLabel, .itemDetailsGroup .label { color: var(--hm-muted) !important; }
+
+.layout-desktop .itemBackdrop { height: 68vh; min-height: 460px; margin-top: calc(var(--hm-bar) * -1); background-size: cover; background-position: 50% 18%; background-attachment: scroll; }
+.layout-desktop .itemBackdrop::after {
+  content: ""; position: absolute; top: 0; right: 0; bottom: -1px; left: 0;
+  background:
+    linear-gradient(to bottom, rgba(11, 12, 14, .78) 0, rgba(11, 12, 14, 0) 20%),
+    linear-gradient(to top, #0b0c0e 1.5%, rgba(11, 12, 14, .72) 30%, rgba(11, 12, 14, 0) 72%),
+    linear-gradient(to right, rgba(11, 12, 14, .8) 0, rgba(11, 12, 14, 0) 62%);
+}
+.backgroundContainer.withBackdrop { opacity: .92; }
+/* On a title page the picture shows clearly at the top, and the text below always sits on the dark ground. */
+.hm-title.layout-desktop .backgroundContainer.withBackdrop { background: none !important; }
+.layout-desktop .detailPageWrapperContainer {
+  margin-top: -196px; position: relative;
+  background: linear-gradient(to bottom, rgba(11, 12, 14, 0) 0, rgba(11, 12, 14, .88) 130px, #0b0c0e 192px) !important;
+}
+.layout-desktop .detailPagePrimaryContainer {
+  display: grid; grid-template-columns: 250px minmax(0, 1fr); column-gap: 44px;
+  padding: 0 3.3%;
+}
+.layout-desktop .detailImageContainer { grid-column: 1; grid-row: 1 / span 2; }
+.layout-desktop .detailImageContainer .card { position: static; width: 250px !important; margin: 0; }
+.layout-desktop .detailRibbon { grid-column: 2; grid-row: 1; display: block; height: auto; min-height: 118px; margin: 0; padding: 0 !important; }
+.layout-desktop .detailRibbon .infoWrapper { padding: 0; }
+.layout-desktop .detailRibbon .itemName { font-size: 40px; line-height: 1.08; }
+.layout-desktop .detailRibbon .mainDetailButtons { margin: 20px 0 0; flex-wrap: wrap; }
+.layout-desktop .detailPagePrimaryContent { grid-column: 2; grid-row: 2; padding: 34px 0 0 !important; }
+.layout-desktop .detailLogo {
+  left: calc(3.3% + 294px); right: auto; top: calc(max(68vh, 460px) - var(--hm-bar) - 196px - 168px);
+  width: min(400px, 40vw); height: 150px; background-position: left bottom;
+}
+
+.layout-mobile .itemBackdrop::after {
+  content: ""; position: absolute; top: 0; right: 0; bottom: -1px; left: 0;
+  background: linear-gradient(to top, #0b0c0e 1.5%, rgba(11, 12, 14, .55) 28%, rgba(11, 12, 14, 0) 62%);
+}
+.layout-mobile .detailRibbon .itemName { font-size: 24px; line-height: 1.15; }
+.layout-mobile .detailSection .overview { font-size: 15px; }
+
+/* ---------- Library pages ---------- */
+
+.MuiButtonGroup-root .MuiButton-contained:first-child { border-radius: 999px 0 0 999px; }
+.MuiButtonGroup-root .MuiButton-contained:last-child { border-radius: 0 999px 999px 0; }
+.MuiButton-contained { box-shadow: none !important; text-transform: none; }
+.alphaPicker { font-weight: 700; }
+.alphaPickerButton-selected { color: var(--hm-accent); }
+
+/* ---------- Sign-in ---------- */
+
+#loginPage .padded-left { max-width: 420px; margin: 0 auto; }
+#loginPage .sectionTitle, #loginPage h1 { font-size: 32px; text-align: center; }
+#loginPage .emby-button { min-height: 50px; font-size: 16px; }
+
+/* ---------- Player ---------- */
+
+/* Icons at the start of a row: Jellyfin puts them on its own blue, too pale for a white icon. */
+.listItemIcon:not(.listItemIcon-transparent) { background-color: #2a2c31 !important; color: var(--hm-text) !important; }
+.videoOsdBottom { background: linear-gradient(to top, rgba(11, 12, 14, .94), rgba(11, 12, 14, 0)) !important; }
+.mdl-slider-background-lower, .mdl-slider::-webkit-slider-thumb { background-color: var(--hm-accent) !important; }
+.nowPlayingBar, .appfooter { background: var(--hm-panel) !important; }
+
+/* ---------- TV app ----------
+   Everything the remote highlights is either black on orange, black on white, or ringed. */
+
+.layout-tv, .layout-tv body, .layout-tv .backgroundContainer { background-color: #0b0c0e; color: #f9f9f6; }
+.layout-tv .button-submit, .layout-tv .raised:focus, .layout-tv .fab:focus, .layout-tv .emby-tab-button:focus {
+  background: var(--hm-accent) !important; color: var(--hm-on-accent) !important;
+}
+.layout-tv .emby-tab-button-active { color: #f9f9f6; font-weight: 700; }
+/* One outline around the highlighted card. Jellyfin clips every card to its own box, which cuts the outline off on the left,
+   and draws a thick border of its own inside it; both have to go. */
+.layout-tv .card { contain: layout style !important; }
+.layout-tv .card.show-focus .cardBox.visualCardBox, .layout-tv .card.show-focus .cardBox .cardScalable { border: 0 !important; border-radius: 14px !important; }
+.layout-tv .card:focus .cardBox:not(.visualCardBox) .cardScalable, .layout-tv .card:focus .cardBox.visualCardBox {
+  box-shadow: 0 0 0 4px #0b0c0e, 0 0 0 9px var(--hm-accent) !important;
+}
+.layout-tv .card:focus { outline: 0 !important; }
+/* Rows on film pages start exactly at their first card, so give the outline room without moving the row. */
+.layout-tv .emby-scroller.no-padding { margin-left: -16px !important; padding-left: 16px !important; }
+.layout-tv .card:focus .cardText-first { color: var(--hm-accent); }
+.layout-tv .itemProgressBarForeground { background-color: var(--hm-accent) !important; }
+.layout-tv .mainDetailButtons .detailButton:focus { background: var(--hm-accent) !important; color: var(--hm-on-accent) !important; }
+.layout-tv .listItem:focus, .layout-tv .actionSheetMenuItem:focus { background: var(--hm-accent) !important; color: var(--hm-on-accent) !important; border-radius: 12px; }
+.layout-tv .listItem:focus :is(.listItemBody, .listItemBodyText, .listItemIcon, .listItemAside, .secondary, .mediaInfoItem, .material-icons),
+.layout-tv .actionSheetMenuItem:focus :is(.actionSheetItemText, .actionSheetItemAsideText, .actionsheetMenuItemIcon, .listItemBodyText, .secondary, .material-icons) { color: var(--hm-on-accent) !important; }
+/* Jellyfin also enlarges what is highlighted, by up to 30%, and rings sit outside the control, so menus, rows and the
+   top bar cut both off. Buttons, rows and icons therefore fill with the accent inside their own shape instead. */
+.layout-tv :is(.emby-button, .paper-icon-button-light, .listItem, .emby-select, .emby-collapsible-button):focus { transform: none !important; }
+.layout-tv :is(.listItem, .actionSheetMenuItem, .paper-icon-button-light, .emby-collapsible-button, .emby-tab-button, .raised.block):focus { outline: 0 !important; }
+.layout-tv .paper-icon-button-light:focus { background: var(--hm-accent) !important; color: var(--hm-on-accent) !important; border-radius: 50%; }
+.layout-tv .paper-icon-button-light:focus .material-icons { color: var(--hm-on-accent) !important; }
+/* Beside an orange Sign In or Save, a highlighted plain button goes white so the two can't be confused. */
+.layout-tv .raised:not(.button-submit):focus { background: #f9f9f6 !important; color: #000 !important; outline: 0 !important; }
+/* These are orange before they are highlighted, so they get a ring as well. */
+.layout-tv .button-submit:focus { outline: 0 !important; box-shadow: 0 0 0 4px #0b0c0e, 0 0 0 8px #f9f9f6 !important; }
+/* Text fields: a white ring while highlighted, an orange one once OK has been pressed and typing goes in. */
+.layout-tv :is(input, textarea):not([type="checkbox"], [type="radio"], [type="range"]):focus, .layout-tv .emby-select:focus {
+  outline: 0 !important; border-color: transparent !important; box-shadow: 0 0 0 4px #0b0c0e, 0 0 0 8px #f9f9f6 !important;
+}
+.layout-tv :is(input, textarea).hm-typing:focus { box-shadow: 0 0 0 4px #0b0c0e, 0 0 0 8px var(--hm-accent) !important; }
+/* Jellyfin fills a highlighted link with the accent colour; the link colours above would leave its text white. */
+.emby-button.show-focus.button-link:focus, .emby-button.show-focus.button-link:focus :is(span, .material-icons) { color: var(--hm-on-accent) !important; text-decoration: none; border-radius: 6px; }
+.layout-tv .button-link:focus { outline: 0 !important; box-shadow: 0 0 0 3px var(--hm-accent); }
+/* Form buttons such as Sign In and Save keep a computer's 16px text on a TV. */
+.layout-tv .emby-button.raised, .layout-tv #loginPage .emby-button.raised { font-size: 24px; }
+/* Tick boxes, options and sliders: on its own Jellyfin only draws a faint halo, too little to see from the sofa. */
+.layout-tv .mdl-radio, .layout-tv .emby-checkbox-label { border-radius: 8px; }
+.layout-tv .mdl-radio:focus-within, .layout-tv .emby-checkbox-label:focus-within { background: var(--hm-accent); color: var(--hm-on-accent) !important; box-shadow: 0 0 0 5px var(--hm-accent); }
+.layout-tv :is(.mdl-radio, .emby-checkbox-label):focus-within :is(.mdl-radio__circles, .mdl-radio__circles svg, .mdl-radio__circles circle, .radioButtonLabel, .checkboxLabel) { color: var(--hm-on-accent) !important; }
+.layout-tv .mdl-radio:focus-within .mdl-radio__focus-circle { display: none; }
+.layout-tv .emby-checkbox-label:focus-within .checkboxOutline { border-color: var(--hm-on-accent) !important; }
+.layout-tv .emby-checkbox-label:focus-within .emby-checkbox:checked ~ .checkboxOutline { background: var(--hm-on-accent) !important; }
+.layout-tv .emby-checkbox-label:focus-within .checkboxIcon { color: var(--hm-accent) !important; }
+.mdl-slider:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 3px #0b0c0e, 0 0 0 5px #f9f9f6 !important; }
+.layout-tv .mdl-slider:focus::-webkit-slider-thumb { background: #f9f9f6 !important; box-shadow: 0 0 0 4px #0b0c0e, 0 0 0 8px #f9f9f6 !important; }
+.layout-tv .emby-collapsible-button { padding-left: 1em !important; padding-right: 1em !important; border-radius: 12px; }
+.layout-tv .listItem-border:focus { border-radius: 12px; outline: 0 !important; }
+.layout-tv .homeSectionsContainer [data-hm-row="libraries"] .card { width: 18vw !important; }
+
+/* The banner and picture pages on a TV. Only an app that opens the server's own pages gets these. */
+
+.layout-tv .hm-hero { height: 76vh; min-height: 0; margin: -6.7rem 0 1.2rem; }   /* 6.7rem is the room Jellyfin leaves for its top bar */
+.layout-tv .hm-hero-copy.itemsContainer { width: 44%; padding-bottom: 3vw; }
+.layout-tv .hm-hero-title img { max-width: 30vw; max-height: 11.5vw; }
+.layout-tv .hm-hero-title span { font-size: 4.2vw; }
+.layout-tv .hm-hero-meta { gap: .3vw 1vw; margin: 1.5vw 0 .8vw; font-size: 1.45vw; }
+.layout-tv .hm-hero-meta .hm-rating::before { width: 1em; height: 1em; margin-right: .35em; vertical-align: -.1em; }
+.layout-tv .hm-hero-text { margin-bottom: 1.7vw; font-size: 1.4vw; }
+.layout-tv .hm-hero-actions { gap: 1vw; }
+.layout-tv .hm-btn { height: 4.2vw; padding: 0 2.1vw; font-size: 1.55vw; }
+.layout-tv .hm-btn svg { width: 1.7vw; height: 1.7vw; }
+.layout-tv .hm-hero-nav { bottom: 3vw; gap: .9vw; }
+.layout-tv .hm-hero-pause { display: none; }
+.layout-tv .hm-thumb { width: 7.2vw; height: 4.2vw; border-radius: .7vw; }
+.layout-tv .cardText .hm-rating::before { width: .9em; height: .9em; }
+.layout-tv.hm-on .skinHeader { background: linear-gradient(to bottom, rgba(11, 12, 14, .82), rgba(11, 12, 14, 0)) !important; border: 0 !important; box-shadow: none !important; }
+.layout-tv.hm-on.hm-scrolled .skinHeader { background: #0b0c0e !important; }
+
+/* The same top bar on the TV. Jellyfin's own tabs (Suggestions, Genres...) move to a second, quieter row under it. */
+.layout-tv.hm-nav-on .skinHeader { contain: layout style; }
+.layout-tv.hm-nav-on .headerTop { position: relative; box-sizing: border-box; height: 6.1vw; padding: 0 3.3vw 0 3.3vw; }
+.layout-tv.hm-nav-on .headerLeft { flex: none; margin: 0; overflow: visible; }
+.layout-tv.hm-nav-on .headerHomeButton, .layout-tv.hm-nav-on .pageTitle { display: none !important; }
+.layout-tv .hm-brand { display: none; }
+.layout-tv.hm-nav-on .hm-brand { display: flex; flex: none; }
+.layout-tv .hm-brand svg { display: block; width: 2.9vw; height: 2.9vw; }
+.layout-tv .hm-nav { flex: 1 1 auto; justify-content: center; gap: .35vw; }
+.layout-tv .hm-nav a { height: 2.9vw; padding: 0 1.15vw; gap: .55vw; font-size: 1.22vw; color: #d3d5ce; }
+.layout-tv .hm-nav a[aria-current] { background: #222428; color: #f9f9f6; }
+.layout-tv .hm-nav a[aria-current]::before { width: .45vw; height: .45vw; }
+.layout-tv .hm-nav svg { width: 1.35vw; height: 1.35vw; }
+.layout-tv .hm-nav a:focus { outline: 0 !important; background: #f9f9f6; color: var(--hm-on-accent); box-shadow: none; }
+.layout-tv .hm-nav a:focus::before { background: var(--hm-on-accent) !important; }
+.layout-tv.hm-nav-on .headerRight { flex: none; display: flex; align-items: center; gap: .3vw; }
+.layout-tv.hm-nav-on :is(.headerLeft, .headerRight) .headerButton { display: flex; align-items: center; justify-content: center; width: 2.9vw; height: 2.9vw; margin: 0; padding: 0; border-radius: 50%; }
+.layout-tv.hm-nav-on .headerLeft .headerButton { margin: 0 .8vw 0 -.7vw; }
+.layout-tv.hm-nav-on :is(.headerLeft, .headerRight) .headerButton.hide { display: none; }
+.layout-tv.hm-nav-on :is(.headerLeft, .headerRight) .material-icons { font-size: 1.6vw !important; width: auto; height: auto; }
+.layout-tv.hm-nav-on :is(.headerLeft, .headerRight) .headerButton:focus { background: #f9f9f6 !important; color: var(--hm-on-accent) !important; }
+.layout-tv.hm-nav-on .headerSearchButton { order: -1; }
+.layout-tv.hm-nav-on .headerUserButton { box-shadow: inset 0 0 0 1px rgba(249, 249, 246, .3); background: rgba(249, 249, 246, .1); margin-left: .4vw !important; }
+.layout-tv.hm-nav-on .currentTimeText { margin: 0 0 0 1vw; font-size: 1.3vw; font-weight: 700; }
+.layout-tv.hm-nav-on .headerTabs { position: absolute; top: 6.1vw; right: 0; left: 0; width: auto; margin: 0; text-align: center; }
+.layout-tv.hm-nav-on.hm-home .headerTabs { display: none; }   /* Home and Favourites are pills already */
+.layout-tv.hm-nav-on .headerTabs .emby-tab-button { height: 2.6vw; margin: 0 .15vw; padding: 0 1.1vw; border-radius: 999px; font-size: 1.1vw; font-weight: 500; color: #b3b5ae; }
+.layout-tv.hm-nav-on .headerTabs .emby-tab-button-active { font-weight: 700; color: #f9f9f6; }
+.layout-tv.hm-nav-on .headerTabs .emby-tab-button:focus { background: #f9f9f6 !important; color: var(--hm-on-accent) !important; outline: 0 !important; border-color: transparent !important; box-shadow: none !important; transform: none !important; }
+.layout-tv .hm-empty > svg { width: 4vw; height: 4vw; }
+.layout-tv .hm-empty p { font-size: 1.4vw; }
+
+.layout-tv .hm-tiles { gap: 1.3vw; margin: 0 3.3vw 2.6vw; }
+.layout-tv .hm-tile { gap: 1.2vw; height: 6.1vw; padding: 0 1.5vw; border-radius: 1.2vw; font-size: 1.5vw; }
+.layout-tv .hm-tile svg { width: 3.7vw; height: 3.7vw; }
+.layout-tv .hm-tile:focus { outline: 0 !important; box-shadow: 0 0 0 4px #0b0c0e, 0 0 0 9px var(--hm-accent); }
+.layout-tv .hm-sheet-in { max-width: none; padding: 3vw 3.3vw 5vw; }
+.layout-tv .hm-sheet-title { font-size: 3.2vw; }
+.layout-tv .hm-sheet-lead { margin-top: .7vw; font-size: 1.35vw; }
+.layout-tv .hm-sheet-chips { margin-bottom: 2vw; }
+.layout-tv .hm-hero-meta li + li::before { width: .3vw; height: .3vw; margin-right: 1vw; }
+/* Sizes in vw, because the TV app's own text size differs between Samsung and a normal browser. */
+.layout-tv .hm-universes, .layout-tv .hm-wall { margin: 1.2vw 0 3vw; }
+.layout-tv .hm-h2 { font-size: 2.1vw; }
+.layout-tv .hm-count { font-size: 1.25vw; }
+.layout-tv .hm-head { margin-bottom: 1.3vw; }
+.layout-tv .hm-row { gap: 1.3vw; padding-top: 1vw; padding-bottom: 1vw; margin: -1vw 0; }
+.layout-tv .hm-universe { width: 21.6vw; }
+.layout-tv .hm-universe-name { bottom: 2.7vw; left: 1.2vw; right: 1.2vw; font-size: 1.6vw; }
+.layout-tv .hm-universe-count { bottom: 1vw; left: 1.2vw; font-size: 1.2vw; }
+.layout-tv .hm-filters { margin-bottom: 1.7vw; }
+.layout-tv .hm-types, .layout-tv .hm-menus { gap: 1.1vw; }
+.layout-tv .hm-chip, .layout-tv .hm-btn.hm-surprise { min-height: 3.5vw; height: 3.5vw; padding: 0 1.6vw; font-size: 1.35vw; }
+.layout-tv .hm-chip svg { width: 1.5vw; height: 1.5vw; }
+.layout-tv .hm-menu-list { min-width: 17vw; padding: .6vw; border-radius: 1.2vw; }
+.layout-tv .hm-option { min-height: 3.2vw; padding: 0 1.2vw 0 .8vw; border-radius: .8vw; font-size: 1.35vw; }
+.layout-tv .hm-option svg { width: 1.4vw; height: 1.4vw; }
+.layout-tv .hm-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 2.2vw 1.5vw; }
+.layout-tv .hm-grid.is-wide { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.layout-tv .hm-card-name { margin-top: .9vw; font-size: 1.3vw; }
+.layout-tv .hm-card-line { gap: .8vw; font-size: 1.15vw; }
+.layout-tv .hm-card-line .hm-rating::before { width: .9em; height: .9em; }
+.layout-tv .hm-seen { width: 2.2vw; height: 2.2vw; }
+.layout-tv .hm-seen svg { width: 1.4vw; height: 1.4vw; }
+.layout-tv .hm-btn-icon { width: 4.2vw; padding: 0; }
+.layout-tv .hm-round { width: 4.2vw; height: 4.2vw; }
+.layout-tv .hm-round svg { width: 1.8vw; height: 1.8vw; }
+.layout-tv .hm-card, .layout-tv .hm-universe, .layout-tv .hm-card:focus-visible { outline: 0 !important; }
+.layout-tv .hm-card:focus .hm-card-pic, .layout-tv .hm-universe:focus { box-shadow: 0 0 0 4px #0b0c0e, 0 0 0 9px var(--hm-accent); }
+.layout-tv .hm-card:focus .hm-card-name { color: var(--hm-accent); }
+.layout-tv .hm-option:focus { outline: 0 !important; background: var(--hm-accent); color: var(--hm-on-accent); }
+.layout-tv .hm-option:focus svg { color: var(--hm-on-accent); }
+/* The highlight must be clear from the sofa: a white ring outside a dark gap, on every control alike. */
+.layout-tv .hm-btn:focus, .layout-tv .hm-thumb:focus, .layout-tv .hm-chip:focus, .layout-tv .hm-round:focus {
+  outline: 0 !important; opacity: 1; transform: scale(1.06);
+  box-shadow: 0 0 0 4px #0b0c0e, 0 0 0 8px #f9f9f6;
+}
+.layout-tv .hm-btn-main { background: var(--hm-accent); color: var(--hm-on-accent); }
+
+.layout-tv.hm-pic .backdropContainer { display: none; }
+.layout-tv.hm-pic .backgroundContainer {
+  opacity: 1;
+  background:
+    linear-gradient(to top, #0b0c0e 0, rgba(11, 12, 14, 0) 60%),
+    linear-gradient(to right, rgba(11, 12, 14, .94) 0, rgba(11, 12, 14, .84) 55%, rgba(11, 12, 14, .45) 100%),
+    var(--hm-pic) 50% 20% / cover no-repeat #0b0c0e !important;
+}
+.layout-tv .mainDetailButtons { gap: .55rem; }
+.layout-tv .mainDetailButtons .detailButton:focus { outline: 0 !important; box-shadow: 0 0 0 4px #0b0c0e, 0 0 0 8px #f9f9f6 !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hm-hero-art img, .cardScalable, .hm-btn, .cardOverlayFab-primary, .hm-card-pic, .hm-universe img, .hm-wheel-centre, .hm-wheel-words { transition: none !important; transform: none !important; }
+  .hm-wheel { animation: none; }
+}
